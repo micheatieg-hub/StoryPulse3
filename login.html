@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Echoes Beyond the Horizon</title>
+<style>
+body { font-family:'Arial', sans-serif; background:#f9f9f9; padding:30px; line-height:1.6; color:#333; }
+h1 { color:#6200EE; text-align:center; margin-bottom:20px; }
+input { width:100%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid #ccc; }
+button { width:100%; padding:12px; background:#03DAC5; border:none; border-radius:10px; color:white; font-weight:bold; cursor:pointer; }
+button:hover { background:#018786; }
+a { display:block; margin-top:20px; text-align:center; color:#03DAC5; text-decoration:none; font-weight:bold; }
+a:hover { color:#018786; }
+</style>
+</head>
+<body>
+
+<h1>Login</h1>
+
+<form id="loginForm">
+  <input type="email" id="email" placeholder="Email" required>
+  <input type="password" id="password" placeholder="Password" required>
+  <button type="submit">Login</button>
+</form>
+
+<a href="signup.html">Don't have an account? Sign Up</a>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@9.30.0/dist/appwrite.min.js"></script>
+<script>
+// Initialize Appwrite
+const client = new Appwrite.Client();
+client.setEndpoint('https://fra.cloud.appwrite.io/v1')
+      .setProject('69702007003c1eaed6f4');
+
+const account = new Appwrite.Account(client);
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  try {
+    await account.createSession(email, password);
+    alert('Login successful!');
+    window.location.href = 'index.html';
+  } catch (err) {
+    console.error(err);
+    alert('Login failed. Check your credentials.');
+  }
+});
+</script>
+
+</body>
+</html>
